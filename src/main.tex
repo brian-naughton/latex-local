@@ -1,0 +1,37 @@
+% Minimal starter document -- compiles out of the box with ./build.sh
+% Edit this file (or hand it to an AI agent) and run ./build.sh to produce a PDF.
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\title{Hello, Local \LaTeX{}}
+\author{Your Name}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\section{It works}
+If you are reading this as a PDF in \texttt{output/}, your local \LaTeX{}
+toolchain is set up correctly --- no cloud, no compile timeout, no subscription.
+Edit \texttt{src/main.tex} and run \texttt{./build.sh} again to rebuild.
+
+\section{A quick taste of \LaTeX{}}
+You write plain text with simple commands, and the engine handles the
+typesetting: \textbf{bold}, \emph{emphasis}, lists, cross-references, and of
+course mathematics, such as $E = mc^2$ inline or as a display:
+\[
+    \int_{-\infty}^{\infty} e^{-x^2}\,\mathrm{d}x = \sqrt{\pi}.
+\]
+
+\section{One gotcha worth knowing}
+Tectonic uses the XeTeX engine. Write quotation marks with ASCII characters ---
+``double'' and `single' --- \emph{not} the literal curly characters, which this
+engine can silently drop. Accented characters are fine: caf\'e, na\"ive,
+Schr\"odinger. See \texttt{CLAUDE.md} for the full set of conventions.
+
+\end{document}

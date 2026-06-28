@@ -1,0 +1,21 @@
+# Tectonic binary (platform-specific; fetched by ./setup.sh)
+.tools/
+
+# Compiled reading copy
+output/
+
+# LaTeX build artefacts (Tectonic may write some of these next to the source)
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# OS cruft
+.DS_Store
