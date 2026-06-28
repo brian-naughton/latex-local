@@ -1,3 +1,5 @@
+![latex-local — Your LaTeX. Your machine.](assets/social-preview.png)
+
 # latex-local
 
 **Write and compile beautiful LaTeX documents on your own machine — with an AI agent
