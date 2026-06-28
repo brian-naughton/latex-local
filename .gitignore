@@ -19,3 +19,6 @@ output/
 
 # OS cruft
 .DS_Store
+
+# Local drafts / personal notes (kept out of the public repo)
+linkedin-post.txt
