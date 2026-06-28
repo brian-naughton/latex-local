@@ -1,12 +1,13 @@
 # latex-local
 
 **Write and compile beautiful LaTeX documents on your own machine — with an AI agent
-doing the heavy lifting — no cloud editor, no compile limits, no subscription.**
+doing the heavy lifting. Run the whole toolchain locally and never pay for a dedicated
+LaTeX platform again.**
 
 A tiny harness that pairs a local [Tectonic](https://tectonic-typesetting.github.io)
 LaTeX engine with an AI coding agent (e.g. Claude Code). You edit plain text — or have
 the agent edit it for you — and one command turns it into a typeset PDF. Everything
-runs locally, and it is free.
+runs locally, and the LaTeX toolchain itself costs nothing.
 
 ---
 
@@ -27,25 +28,30 @@ a paywall. This project removes both problems.
 
 Two things changed:
 
-1. **Frontier AI models now write LaTeX fluently.** Models such as Claude Opus 4.8 and
-   GPT-5.5 will happily turn your prose, equations, and tables into correct LaTeX
-   markup, fix compile errors, and manage references — so you don't have to learn the
-   syntax to benefit from it.
+1. **Frontier AI models now write LaTeX fluently.** Current frontier models — Claude
+   Opus 4.8, GPT-5.5, and the like, and increasingly capable open-weight models you can
+   run locally — will happily turn your prose, equations, and tables into correct LaTeX
+   markup, fix compile errors, and manage references, so you don't have to learn the
+   syntax to benefit from it. (Model names date quickly; the point is that the current
+   generation is more than capable.)
 2. **The whole loop can run locally.** With a single self-contained LaTeX engine
    (Tectonic) and an AI agent that has shell access, the *entire* write → compile →
-   read cycle happens on your own machine.
+   read cycle happens on your own machine — and with a local open-weight model, that
+   includes the AI itself.
 
 Put together: you can produce publication-grade documents **without ever relying on a
-freemium platform, and without paying for anything.** No compile timeouts, no rate
-limits, no feature paywalls — just your machine, your files, and an AI collaborator.
-This repository is the small amount of glue that makes that setup turnkey.
+freemium LaTeX platform.** No cloud-editor compile quotas, no rate limits, no feature
+paywalls — just your machine, your files, and an AI collaborator. The LaTeX toolchain
+itself is free and local; the only possible cost is your AI agent, and that depends on
+your provider — with a local open-weight model, even that runs on your own machine for
+free. This repository is the small amount of glue that makes the setup turnkey.
 
 ## What's in here
 
 | File | What it does |
 |------|--------------|
 | `build.sh` | Compiles `src/main.tex` → `output/main.pdf` with Tectonic. |
-| `setup.sh` | Downloads the right Tectonic binary for your platform into `.tools/`. |
+| `setup.sh` | Downloads + checksum-verifies the right Tectonic binary (macOS/Linux) into `.tools/`. |
 | `src/main.tex` | A hello-world document that compiles out of the box. |
 | `CLAUDE.md` | Conventions for an AI agent authoring LaTeX here (the build loop, the gotchas). |
 | `.gitignore` | Keeps the binary and build artefacts out of git. |
@@ -63,6 +69,11 @@ open output/main.pdf      # macOS  (use xdg-open on Linux)
 The first `./build.sh` also downloads the LaTeX package bundle (cached after that), so
 it takes a minute; later builds are quick. Then edit `src/main.tex` — or point your AI
 agent at this folder (see below) — and re-run `./build.sh`.
+
+macOS and Linux are the scripted, tested paths; Windows users should see **Manual
+setup** below (WSL is the easiest route). `setup.sh` only downloads an official,
+checksum-verified Tectonic release — see [`SECURITY.md`](SECURITY.md) for exactly how
+that download is verified, or use the manual steps to skip the script entirely.
 
 ## Manual setup (do it yourself)
 

@@ -48,5 +48,5 @@ Tectonic drives the XeTeX engine. The most common silent failure:
   (errors/warnings) rather than an assumption.
 - Don't add packages or restructure the preamble unless needed. Tectonic fetches
   packages on demand, but a minimal, working preamble is far easier to debug.
-- Keep the source folder tidy; `build.sh` already moves the PDF to `output/` and
-  cleans up stray `.log`/`.pdf` files next to the source.
+- Keep the source folder tidy; `build.sh` already moves the compiled PDF to
+  `output/` and removes the generated `.pdf`/`.log` left beside the source.
